@@ -1,0 +1,35 @@
+services:
+  flask:
+    build: ./flask
+    restart: unless-stopped
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://127.0.0.1:5000/api/status', timeout=3)"]
+      interval: 5s
+      timeout: 3s
+      retries: 20
+
+  socket-server:
+    build: ./socket-server
+    ports:
+      - "18281:8080"
+    restart: unless-stopped
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://127.0.0.1:8080/', timeout=3)"]
+      interval: 5s
+      timeout: 3s
+      retries: 20
+
+  nginx:
+    build: ./nginx
+    depends_on:
+      flask:
+        condition: service_healthy
+    ports:
+      - "18200:80"
+      - "18243:443"
+    restart: unless-stopped
+    healthcheck:
+      test: ["CMD-SHELL", "wget -q -O - --no-check-certificate https://127.0.0.1/ | grep -q 'site1.local works through Nginx'"]
+      interval: 5s
+      timeout: 3s
+      retries: 20
