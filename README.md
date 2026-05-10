@@ -180,6 +180,24 @@ verify=ok project=02-nginx-reverse-proxy http=18200 https=18243 socket=18281
 
 ---
 
+## Быстрый запуск на другом ПК
+
+Минимальный путь:
+
+1. Установить `git`, `docker`, `docker compose`.
+2. Склонировать репозиторий.
+3. При необходимости добавить локальные доменные записи.
+4. Выполнить:
+
+```bash
+./up.sh
+./verify.sh
+```
+
+После этого будут доступны `site1.local`, `flask.local` и Python socket server.
+
+---
+
 ## 9. Что показывать на защите
 
 Полезный набор доказательств:
@@ -225,4 +243,3 @@ verify=ok project=02-nginx-reverse-proxy http=18200 https=18243 socket=18281
 ## 12. Исходная лабораторная
 
 - `https://github.com/Mohanad0101/L16_NGINX_Reverse_Proxy`
-
